@@ -1,11 +1,17 @@
+import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/button-link";
 import { PageShell } from "@/components/ui/page-shell";
 import { routes } from "@/contracts/routes";
 
+export const metadata: Metadata = {
+  title: "Access planning",
+  description: "Review illustrative access models for individual previews, guided pilots, and future programs.",
+};
+
 const options = [
   { name: "Open preview", price: "$0", cadence: "during prototype access", description: "For an individual exploring the illustrative public experience.", items: ["Six role overviews", "Selected shift previews", "Method and trust notes"], cta: "Explore pathways", href: routes.pathways(), featured: false },
-  { name: "Guided pilot", price: "Scoped", cadence: "with the participating program", description: "For a learning community evaluating a facilitated use case.", items: ["Curated pathway set", "Facilitation planning", "Pilot feedback structure"], cta: "Read pilot approach", href: routes.methodology(), featured: true },
-  { name: "Program access", price: "Planned", cadence: "pricing is not yet final", description: "For organizations considering an ongoing exploration program.", items: ["Multi-pathway access", "Educator workflows", "Aggregate insights with safeguards"], cta: "Review trust model", href: routes.trust(), featured: false },
+  { name: "Guided pilot", price: "Scoped", cadence: "with the participating program", description: "For a learning community evaluating a facilitated use case.", items: ["Possible curated pathway set", "Possible facilitation planning", "Possible pilot feedback structure"], cta: "Review prototype method", href: routes.methodology(), featured: true },
+  { name: "Program access", price: "Planned", cadence: "pricing is not yet final", description: "For organizations considering an ongoing exploration program.", items: ["Concept: multi-pathway access", "Concept: educator workflows", "Concept: safeguarded aggregate views"], cta: "Review trust model", href: routes.trust(), featured: false },
 ];
 
 const faqs = [
@@ -27,9 +33,9 @@ export default function PricingPage() {
         {options.map((option) => (
           <article className={option.featured ? "price-card price-card--featured" : "price-card"} key={option.name}>
             {option.featured ? <span className="price-card__flag">Pilot concept</span> : null}
-            <p className="eyebrow">{option.name}</p><div className="price-card__price">{option.price}</div>
+            <h2 className="eyebrow">{option.name}</h2><div className="price-card__price">{option.price}</div>
             <p className="price-card__cadence">{option.cadence}</p><p className="price-card__description">{option.description}</p>
-            <ul>{option.items.map((item) => <li key={item}><span aria-hidden="true">✓</span>{item}</li>)}</ul>
+            <ul>{option.items.map((item) => <li key={item}><span aria-hidden="true">◇</span>{item}</li>)}</ul>
             <ButtonLink href={option.href} variant={option.featured ? "primary" : "secondary"}>{option.cta}</ButtonLink>
           </article>
         ))}

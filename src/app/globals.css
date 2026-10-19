@@ -86,7 +86,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .specimen__scene { position: relative; margin: 2rem 0; padding: 2rem 0 1.4rem; border-top: 1px solid #4c5852; }
 .scene-number { position: absolute; right: 0; top: .6rem; font: 350 4.8rem/1 var(--code-font); color: #35433c; }
 .scene-kicker { margin: 0 0 .7rem; font: 700 .66rem/1.2 var(--code-font); letter-spacing: .08em; text-transform: uppercase; color: var(--signal); }
-.specimen__scene h2 { position: relative; margin: 0 0 1rem; max-width: 80%; font-size: clamp(1.8rem, 3vw, 3rem); line-height: 1.02; letter-spacing: -.045em; }
+.specimen-title { position: relative; margin: 0 0 1rem; max-width: 80%; font-size: clamp(1.8rem, 3vw, 3rem); line-height: 1.02; letter-spacing: -.045em; font-weight: 700; }
 .specimen__scene > p:last-child { position: relative; max-width: 520px; margin: 0; color: #d4d9d5; font-size: .92rem; }
 .specimen__choices { display: grid; gap: .6rem; }
 .specimen__choices > div { display: grid; grid-template-columns: 30px 1fr; gap: .8rem; align-items: center; border: 1px solid #526059; padding: .85rem; color: #cbd2ce; }
@@ -130,7 +130,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .method-sticky h2 { max-width: 580px; }
 .method-sticky > p:not(.eyebrow) { max-width: 520px; color: #bac4be; margin: 1.5rem 0 2rem; }
 .section--method .button-link--secondary { color: #f5f1e8; border-color: #f5f1e8; }
-.section--method .button-link--secondary:hover { color: var(--ink); }
+.section--method .button-link--secondary:hover, .section--method .button-link--secondary:focus-visible { color: var(--ink); }
 .method-steps { list-style: none; margin: 0; padding: 0; }
 .method-steps li { min-height: 260px; padding: 2rem 0; border-top: 1px solid #57625c; }
 .method-steps li:last-child { border-bottom: 1px solid #57625c; }
@@ -155,9 +155,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .site-footer__grid { display: grid; grid-template-columns: 1.6fr .7fr .7fr 1.2fr; gap: 3rem; }
 .site-footer__brand > p { color: #9faaa4; max-width: 260px; margin: 1rem 0 0; }
 .site-footer nav { display: flex; flex-direction: column; align-items: flex-start; gap: .6rem; font-size: .82rem; }
-.footer-label { margin: 0 0 .7rem !important; color: #8f9c95 !important; font: 650 .62rem/1.2 var(--code-font) !important; letter-spacing: .1em; text-transform: uppercase; }
+.footer-label { margin: 0 0 .7rem !important; color: #9faaa4 !important; font: 650 .68rem/1.2 var(--code-font) !important; letter-spacing: .1em; text-transform: uppercase; }
 .site-footer__note p { margin: 0 0 .75rem; color: #aab4ae; font-size: .72rem; }
-.site-footer__bottom { margin-top: 3.5rem; padding-top: 1.2rem; border-top: 1px solid #3b4741; display: flex; justify-content: space-between; gap: 1rem; color: #87948d; font: 550 .62rem/1.3 var(--code-font); text-transform: uppercase; letter-spacing: .06em; }
+.site-footer__bottom { margin-top: 3.5rem; padding-top: 1.2rem; border-top: 1px solid #3b4741; display: flex; justify-content: space-between; gap: 1rem; color: #87948d; font: 550 .68rem/1.3 var(--code-font); text-transform: uppercase; letter-spacing: .06em; }
 
 .page-hero { min-height: 570px; padding: clamp(5rem, 10vw, 9rem) max(20px, calc((100vw - var(--max)) / 2)); display: flex; flex-direction: column; justify-content: center; color: #14211c; border-bottom: 1px solid #14211c; }
 .page-hero h1 { max-width: 990px; font-size: clamp(4rem, 9vw, 8.5rem); }
@@ -266,7 +266,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 
 @media (max-width: 640px) {
-  .demo-banner { font-size: .58rem; }
+  .demo-banner { font-size: .68rem; }
   .site-header__inner { width: min(100% - 28px, var(--max)); min-height: 68px; gap: 1rem; }
   .header-cta { padding: .55rem .7rem; }
   .site-nav { gap: 1.25rem; font-size: .75rem; }
@@ -275,7 +275,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .hero h1 { font-size: clamp(3.2rem, 16vw, 5rem); }
   .hero__actions .button-link { width: 100%; }
   .hero__specimen { padding: 1.1rem; box-shadow: 8px 10px 0 var(--blue); transform: none; }
-  .specimen__scene h2 { max-width: 100%; }
+  .specimen-title { max-width: 100%; }
   .scene-number { display: none; }
   .specimen__footer { flex-direction: column; }
   .signal-strip { grid-template-columns: 1fr 1fr; }

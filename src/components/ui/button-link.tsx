@@ -12,7 +12,7 @@ export function ButtonLink({ href, children, variant = "primary", className = ""
   return (
     <Link className={`button-link button-link--${variant} ${className}`} href={href}>
       <span>{children}</span>
-      <span className="button-link__arrow" aria-hidden="true">↗</span>
+      <span className="button-link__arrow" aria-hidden="true">→</span>
     </Link>
   );
 }

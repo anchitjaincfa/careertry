@@ -1,9 +1,15 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/button-link";
 import { PageShell } from "@/components/ui/page-shell";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { DEMO_CODES } from "@/contracts/codes";
 import { routes } from "@/contracts/routes";
+
+export const metadata: Metadata = {
+  title: "Explore allied-health career realities",
+  description: "Try short, illustrative previews of everyday allied-health work before choosing a training path.",
+};
 
 const roles = [
   { id: "cna" as const, number: "01", title: "Nursing assistant", setting: "Long-term care · Day", signal: "Mobility, dignity, teamwork", tone: "sage" },
@@ -42,12 +48,12 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="hero__specimen" aria-label="Illustrative simulation preview">
+        <figure className="hero__specimen" aria-labelledby="specimen-title">
           <div className="specimen__topline"><span>SHIFT / 07:12</span><span>CHAPTER 02 OF 05</span></div>
           <div className="specimen__scene">
             <span className="scene-number">02</span>
             <p className="scene-kicker">A change you cannot ignore</p>
-            <h2>The routine has shifted.</h2>
+            <p className="specimen-title" id="specimen-title">The routine has shifted.</p>
             <p>A resident who was talkative at breakfast is now unusually quiet. You are already behind. What do you do next?</p>
           </div>
           <div className="specimen__choices">
@@ -55,8 +61,8 @@ export default function Home() {
             <div className="is-selected"><span>B</span><p>Pause and share the change with the nurse.</p></div>
             <div><span>C</span><p>Ask a coworker whether this is typical.</p></div>
           </div>
-          <div className="specimen__footer"><span>Illustrative composite</span><span>Not clinical instruction</span></div>
-        </div>
+          <figcaption className="specimen__footer"><span>Illustrative composite</span><span>Not clinical instruction</span></figcaption>
+        </figure>
       </section>
 
       <section className="signal-strip" aria-label="What CareerTry explores">
@@ -113,7 +119,7 @@ export default function Home() {
           <div><p className="eyebrow">For learning communities</p><h2>Make career exploration a conversation, not a brochure handoff.</h2></div>
           <div className="buyer-panel__body">
             <p>CareerTry is being shaped for counselors, educators, workforce teams, and training partners who want a more grounded way to open discussions about allied-health work.</p>
-            <ul><li><span>01</span>Facilitated or independent exploration</li><li><span>02</span>Shared vocabulary for fit and friction</li><li><span>03</span>Transparent scope and source notes</li></ul>
+            <ul><li><span>01</span>Facilitated or independent exploration</li><li><span>02</span>Shared vocabulary for fit and friction</li><li><span>03</span>Visible prototype status and scope limits</li></ul>
             <div className="buyer-panel__actions">
               <ButtonLink href={routes.pricing()}>See access options</ButtonLink>
               <ButtonLink href={routes.trust()} variant="secondary">Review trust notes</ButtonLink>

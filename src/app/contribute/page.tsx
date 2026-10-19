@@ -1,6 +1,12 @@
+import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/button-link";
 import { PageShell } from "@/components/ui/page-shell";
 import { routes } from "@/contracts/routes";
+
+export const metadata: Metadata = {
+  title: "Contribute",
+  description: "Learn how bounded practitioner, educator, learner, and accessibility review could shape CareerTry.",
+};
 
 const perspectives = [
   { index: "01", title: "Practitioners", body: "Review whether a scene feels plausible, what it leaves out, and where scope or setting changes the answer." },

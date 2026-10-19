@@ -1,8 +1,14 @@
+import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/button-link";
 import { PageShell } from "@/components/ui/page-shell";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { CLINICAL_PENDING, DEMO_LIMITATION, SYNTHETIC_LABEL } from "@/contracts/copy";
 import { routes } from "@/contracts/routes";
+
+export const metadata: Metadata = {
+  title: "Trust center",
+  description: "See the prototype status, content boundaries, and governance posture behind CareerTry.",
+};
 
 const commitments = [
   { number: "01", title: "Show the status", body: "Every demo edition exposes whether its content is illustrative or validated, along with version and review state where available." },
@@ -22,7 +28,7 @@ export default function TrustPage() {
         <div><span>Product stage</span><strong>Illustrative prototype</strong></div>
         <div><span>Practice validation</span><strong>Not yet validated</strong></div>
         <div><span>Clinical review</span><strong>Pending</strong></div>
-        <div><span>Learner data</span><strong>Synthetic only</strong></div>
+        <div><span>Learner progress</span><strong>Local browser storage only</strong></div>
       </section>
       <section className="section trust-intro">
         <SectionHeading eyebrow="Our operating posture" title="Make uncertainty legible.">
