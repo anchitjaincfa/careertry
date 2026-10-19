@@ -71,8 +71,7 @@ export function SimulationPlayer({ edition }: { edition: Edition }) {
               : "playing",
       };
     }
-    setState(next);
-    setReady(true);
+    window.setTimeout(() => { setState(next); setReady(true); }, 0);
   }, [edition]);
 
   useEffect(() => {
@@ -81,7 +80,6 @@ export function SimulationPlayer({ edition }: { edition: Edition }) {
 
   useEffect(() => {
     if (!ready) return;
-    setReflection("");
     focusRef.current?.focus();
   }, [ready, state.currentNodeId]);
 
@@ -89,6 +87,7 @@ export function SimulationPlayer({ edition }: { edition: Edition }) {
   const percent = progressPercent(edition, state);
 
   function act(action: SimulationAction) {
+    setReflection("");
     if (node.type === "dilemma" || node.type === "scope") {
       if (action.type === "choose") {
         const choice = node.choices.find((item) => item.id === action.choiceId);
@@ -112,7 +111,6 @@ export function SimulationPlayer({ edition }: { edition: Edition }) {
     if (!window.confirm("Clear all CareerTry progress and demo access on this device?")) return;
     clearCareerTryData();
     setState(createInitialState(edition));
-    setReflection("");
     setAnnouncement("All local CareerTry data has been cleared.");
   }
 
