@@ -1,28 +1,44 @@
+import type { RefObject } from "react";
 import type { SimNode } from "@/contracts/schema";
 import type { SimulationAction } from "@/sim/engine";
 
 type Props = {
   node: SimNode;
+  headingRef: RefObject<HTMLHeadingElement | null>;
   reflection: string;
   onReflectionChange: (value: string) => void;
   onAction: (action: SimulationAction) => void;
 };
 
+const nodeLabels: Record<SimNode["type"], string> = {
+  narrative: "On the shift",
+  "expectation-pre": "Your guess",
+  "expectation-post": "Reality check",
+  dilemma: "A tradeoff",
+  scope: "A role boundary",
+  dealbreaker: "Private fit check",
+  "why-stay": "Why people may stay",
+  "warning-gate": "Content choice",
+  reflection: "Private reflection",
+  "chapter-break": "Chapter pause",
+  debrief: "Debrief",
+};
+
 const button =
   "w-full rounded-2xl border border-slate-300 bg-white px-5 py-4 text-left text-sm font-semibold text-slate-900 shadow-sm transition hover:-translate-y-0.5 hover:border-teal-600 hover:shadow-md focus:outline-none focus:ring-4 focus:ring-teal-200";
 
-export function NodeCard({ node, reflection, onReflectionChange, onAction }: Props) {
+export function NodeCard({ node, headingRef, reflection, onReflectionChange, onAction }: Props) {
   return (
-    <article className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-xl shadow-slate-900/5 sm:p-9">
+    <article aria-labelledby="simulation-node-heading" className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-xl shadow-slate-900/5 sm:p-9">
       <div className="mb-5 flex items-center justify-between gap-4">
         <span className="rounded-full bg-teal-50 px-3 py-1 text-xs font-bold uppercase tracking-[0.15em] text-teal-800">
           Chapter {node.chapter}
         </span>
-        <span className="text-xs font-medium uppercase tracking-[0.12em] text-slate-500">
-          {node.type.replaceAll("-", " ")}
+        <span className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-600">
+          {nodeLabels[node.type]}
         </span>
       </div>
-      <h1 className="text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">{node.title}</h1>
+      <h1 id="simulation-node-heading" ref={headingRef} tabIndex={-1} className="text-3xl font-black tracking-tight text-slate-950 outline-none sm:text-4xl">{node.title}</h1>
       <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600">{node.body}</p>
 
       {node.type === "expectation-pre" && (
@@ -34,7 +50,7 @@ export function NodeCard({ node, reflection, onReflectionChange, onAction }: Pro
               {option}
             </button>
           ))}
-          <p className="text-xs text-slate-500">A guess is a starting point, never a scored answer.</p>
+          <p className="text-xs text-slate-600">A guess is a starting point, never a scored answer.</p>
         </fieldset>
       )}
 
@@ -49,7 +65,7 @@ export function NodeCard({ node, reflection, onReflectionChange, onAction }: Pro
           {node.choices.map((choice) => (
             <button key={choice.id} className={button} onClick={() => onAction({ type: "choose", choiceId: choice.id })}>
               {choice.label}
-              <span className="mt-1 block text-xs font-normal text-slate-500">
+              <span className="mt-1 block text-xs font-normal text-slate-600">
                 Illustrative composite · {choice.typicality.replace("-", " / ")}
               </span>
             </button>
@@ -85,7 +101,7 @@ export function NodeCard({ node, reflection, onReflectionChange, onAction }: Pro
               <span key={label} className="rounded-full border border-slate-300 px-3 py-2 text-xs text-slate-600">{label}</span>
             ))}
           </div>
-          <p className="mt-3 text-xs text-slate-500">Keep your answer to yourself; CareerTry does not save or score it.</p>
+          <p className="mt-3 text-xs text-slate-600">Keep your answer to yourself; CareerTry does not save or score it.</p>
           <Continue onClick={() => onAction({ type: "continue" })} />
         </div>
       )}
@@ -96,10 +112,15 @@ export function NodeCard({ node, reflection, onReflectionChange, onAction }: Pro
           <textarea
             id="reflection"
             value={reflection}
+            spellCheck={false}
+            autoComplete="off"
+            autoCorrect="off"
+            autoCapitalize="off"
             onChange={(event) => onReflectionChange(event.target.value)}
             className="mt-4 min-h-32 w-full rounded-2xl border border-slate-300 p-4 text-sm leading-6 outline-none focus:border-teal-600 focus:ring-4 focus:ring-teal-100"
-            placeholder="Optional — this stays in memory only and is never saved"
+            placeholder="Optional private note"
           />
+          <p className="mt-2 text-xs font-semibold text-slate-600">CareerTry never saves or sends this.</p>
           <Continue label="Continue without saving" onClick={() => onAction({ type: "reflect" })} />
         </div>
       )}
