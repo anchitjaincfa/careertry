@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Link from "next/link";
 import { PageShell, Disclosure, EditionCard, FeatureList, LinkButton } from "@/components/domain/domain-ui";
 import { editionsForRole, getRole, roles } from "@/data/roles";
 import { ROLE_IDS } from "@/contracts/ids";
