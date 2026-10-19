@@ -1,7 +1,13 @@
 import { describe, expect, it } from "vitest";
+import { parseDemoCode } from "@/contracts/codes";
 import { sanitizeProgress } from "./storage";
 
 describe("progress sanitizer", () => {
+  it("normalizes the static demo code and rejects unknown codes", () => {
+    expect(parseDemoCode(" demo-health ")).toBe("DEMO-HEALTH");
+    expect(parseDemoCode("not-a-code")).toBeNull();
+  });
+
   it("retains only identifier-based progress fields", () => {
     const clean = sanitizeProgress({
       editionId: "cna-long-term-care-day",
