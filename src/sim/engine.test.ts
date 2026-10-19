@@ -83,6 +83,7 @@ describe("simulation engine", () => {
       const debrief = previewDebrief(edition);
       expect(debrief.whyStayReason.length).toBeGreaterThan(20);
       expect(debrief.compressionDisclosure).toBe(edition.compressionDisclosure);
+      expect(debrief.verdict).toBe("No points. No verdict.");
     }
   });
 
