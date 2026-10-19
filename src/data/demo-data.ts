@@ -11,7 +11,7 @@ export const demoReport = aggregateReportSchema.parse({
   cells:[
     {label:"Expectations changed after the simulation",value:"most"},
     {label:"Wanted to explore an adjacent role",value:"some"},
-    {label:"Flagged lifting and mobility as difficult",value:"<10"},
+    {label:"Flagged lifting and mobility as difficult",value:"suppressed"},
     {label:"Named a question for a program advisor",value:"nearly all"},
   ],
 });
