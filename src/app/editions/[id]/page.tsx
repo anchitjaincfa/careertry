@@ -3,6 +3,9 @@ import { notFound } from "next/navigation";
 import { EDITION_IDS } from "@/contracts/ids";
 import { PageShell, Disclosure, LinkButton, StatusBadges } from "@/components/domain/domain-ui";
 import { getEdition, getRole } from "@/data/roles";
+import { routes } from "@/contracts/routes";
+
+export const dynamicParams = false;
 
 export function generateStaticParams() { return EDITION_IDS.map((id) => ({ id })); }
 
@@ -50,7 +53,7 @@ export default async function EditionPage({ params }: { params: Promise<{ id: st
           <li>Choices reveal tradeoffs but do not test clinical competence.</li>
           <li>Real decisions follow local policy, supervision, scope, and patient context.</li>
         </ul>
-        <div className="mt-6 flex flex-wrap gap-3"><LinkButton href={`/play/${edition.id}`}>Launch illustrative edition</LinkButton><LinkButton href={`/roles/${role.id}`} secondary>Back to {role.shortTitle}</LinkButton></div>
+        <div className="mt-6 flex flex-wrap gap-3"><LinkButton href={routes.play(edition.id)}>Launch illustrative edition</LinkButton><LinkButton href={routes.role(role.id)} secondary>Back to {role.shortTitle}</LinkButton></div>
       </section>
     </PageShell>
   );
