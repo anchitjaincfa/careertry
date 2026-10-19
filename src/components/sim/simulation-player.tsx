@@ -259,7 +259,7 @@ export function SimulationPlayer({ edition }: { edition: Edition }) {
             <div className="mt-5 rounded-2xl bg-slate-950 p-5 text-sm leading-6 text-slate-200">
               <strong className="text-white">Compression disclosure:</strong> {shortDebrief.compressionDisclosure}
             </div>
-            <p className="mt-5 font-bold text-slate-950">No points. No verdict.</p>
+            <p className="mt-5 font-bold text-slate-950">{shortDebrief.verdict}</p>
             <p className="mt-2 text-sm leading-6 text-slate-600">Use your reaction to form better questions for working professionals, training programs, and employers.</p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Link href={`/join?edition=${edition.id}`} className="rounded-full bg-teal-700 px-6 py-3 text-center text-sm font-bold text-white hover:bg-teal-800">
