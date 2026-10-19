@@ -8,10 +8,10 @@ const mono = Geist_Mono({ variable: "--font-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: { default: "CareerTry — See the work before you choose it", template: "%s · CareerTry" },
-  description: "An illustrative prototype for exploring the everyday reality of allied-health careers.",
+  description: "An illustrative prototype for exploring the everyday reality of healthcare careers.",
   robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" suppressHydrationWarning><body className={`${sans.variable} ${mono.variable}`}><a className="skip-link" href="#main">Skip to content</a><DemoBanner />{children}</body></html>;
+  return <html lang="en"><body className={`${sans.variable} ${mono.variable}`}><a className="skip-link" href="#main">Skip to content</a><DemoBanner />{children}</body></html>;
 }
