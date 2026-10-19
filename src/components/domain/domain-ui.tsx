@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import Link from "next/link";
+import { routes } from "@/contracts/routes";
 import type { CareerRole } from "@/data/roles";
 import type { EditionRecord } from "@/data/roles";
 import { jobFeatureLabels } from "@/data/roles";
@@ -42,10 +43,10 @@ export function RoleCard({ role }: { role: CareerRole }) {
   return (
     <article className="flex h-full flex-col rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
       <p className="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-300">{role.eyebrow}</p>
-      <h2 className="mt-3 text-2xl font-bold text-zinc-950 dark:text-white"><Link className="underline decoration-teal-400 decoration-2 underline-offset-4 hover:decoration-teal-700" href={`/roles/${role.id}`}>{role.title}</Link></h2>
+      <h3 className="mt-3 text-2xl font-bold text-zinc-950 dark:text-white"><Link className="underline decoration-teal-400 decoration-2 underline-offset-4 hover:decoration-teal-700" href={routes.role(role.id)}>{role.title}</Link></h3>
       <p className="mt-3 flex-1 leading-7 text-zinc-600 dark:text-zinc-300">{role.summary}</p>
       <p className="mt-5 border-l-4 border-teal-400 pl-4 text-sm leading-6 text-zinc-700 dark:text-zinc-200"><strong>What surprises people:</strong> {role.surprise}</p>
-      <Link className="mt-6 font-bold text-teal-800 hover:underline dark:text-teal-300" href={`/roles/${role.id}`}>Explore the role <span aria-hidden="true">→</span></Link>
+      <Link className="mt-6 font-bold text-teal-800 hover:underline dark:text-teal-300" href={routes.role(role.id)}>Explore the role <span aria-hidden="true">→</span></Link>
     </article>
   );
 }
@@ -54,9 +55,9 @@ export function EditionCard({ edition }: { edition: EditionRecord }) {
   return (
     <article className="rounded-2xl border border-zinc-200 bg-zinc-50 p-5 dark:border-zinc-800 dark:bg-zinc-900">
       <StatusBadges edition={edition} />
-      <h2 className="mt-4 text-xl font-bold text-zinc-950 dark:text-white"><Link className="hover:underline" href={`/editions/${edition.id}`}>{edition.title}</Link></h2>
+      <h3 className="mt-4 text-xl font-bold text-zinc-950 dark:text-white"><Link className="hover:underline" href={routes.edition(edition.id)}>{edition.title}</Link></h3>
       <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-300">{edition.setting} · {edition.shift}</p>
-      <Link className="mt-5 inline-block font-bold text-teal-800 hover:underline dark:text-teal-300" href={`/editions/${edition.id}`}>Preview edition <span aria-hidden="true">→</span></Link>
+      <Link className="mt-5 inline-block font-bold text-teal-800 hover:underline dark:text-teal-300" href={routes.edition(edition.id)}>Preview edition <span aria-hidden="true">→</span></Link>
     </article>
   );
 }
