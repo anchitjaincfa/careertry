@@ -29,7 +29,7 @@ body {
   line-height: 1.55;
   text-rendering: optimizeLegibility;
 }
-a { color: inherit; text-decoration: none; }
+@layer base { a { color: inherit; text-decoration: none; } }
 button, a { -webkit-tap-highlight-color: transparent; }
 ::selection { background: var(--signal); color: #101d18; }
 :focus-visible { outline: 3px solid #3d62ff; outline-offset: 3px; }
