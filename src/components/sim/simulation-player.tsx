@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { DeliveryMode, DemoFlagId } from "@/contracts/ids";
+import { parseDemoCode } from "@/contracts/codes";
 import type { Edition } from "@/contracts/schema";
 import {
   changeMode,
@@ -48,7 +49,7 @@ export function SimulationPlayer({ edition }: { edition: Edition }) {
   const focusRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const fullAccess = window.sessionStorage.getItem(ACCESS_KEY) === "DEMO-HEALTH";
+    const fullAccess = parseDemoCode(window.sessionStorage.getItem(ACCESS_KEY) ?? "") !== null;
     const saved = loadProgress(edition.id);
     let next = createInitialState(edition, { fullAccess });
     if (
@@ -115,7 +116,7 @@ export function SimulationPlayer({ edition }: { edition: Edition }) {
   }
 
   function useUnlockedAccess() {
-    if (window.sessionStorage.getItem(ACCESS_KEY) !== "DEMO-HEALTH") return;
+    if (!parseDemoCode(window.sessionStorage.getItem(ACCESS_KEY) ?? "")) return;
     setState((current) => grantFullAccess(current));
     setAnnouncement("Full illustrative demo unlocked.");
   }
