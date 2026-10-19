@@ -5,6 +5,7 @@ export function normalizeDemoCode(value: string) {
   return value.trim().toUpperCase().replace(/[^A-Z0-9-]/g, "");
 }
 
-export function isDemoCode(value: string): value is DemoCode {
-  return DEMO_CODES.includes(normalizeDemoCode(value) as DemoCode);
+export function parseDemoCode(value: string): DemoCode | null {
+  const normalized = normalizeDemoCode(value);
+  return DEMO_CODES.includes(normalized as DemoCode) ? (normalized as DemoCode) : null;
 }
