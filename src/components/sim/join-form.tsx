@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { isDemoCode, normalizeDemoCode } from "@/contracts/codes";
+import { normalizeDemoCode } from "@/contracts/codes";
 import type { EditionId } from "@/contracts/ids";
 import { editions } from "@/data/editions";
 import { ACCESS_KEY } from "@/sim/storage";
@@ -16,7 +16,7 @@ export function JoinForm({ initialEdition }: { initialEdition: EditionId }) {
   function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const normalized = normalizeDemoCode(code);
-    if (!isDemoCode(normalized)) {
+    if (normalized !== "DEMO-HEALTH") {
       setError("That code does not match this static prototype. Try DEMO-HEALTH.");
       return;
     }
