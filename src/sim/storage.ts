@@ -2,9 +2,23 @@ import { DEMO_FLAG_IDS, EDITION_IDS } from "@/contracts/ids";
 import type { DemoFlagId, EditionId } from "@/contracts/ids";
 import type { SimulationProgress } from "@/contracts/sim-api";
 import type { SimulationState } from "./engine";
+import {
+  safeGetItem,
+  safeKeys,
+  safeRemoveItem,
+  safeSetItem,
+} from "./safe-storage";
 
 export const PROGRESS_PREFIX = "careertry:progress:";
 export const ACCESS_KEY = "careertry:demo-access";
+export const PROGRESS_KEYS = [
+  "editionId",
+  "editionHash",
+  "currentNodeId",
+  "choiceIds",
+  "flagIds",
+] as const;
+
 const SAFE_ID = /^[a-z0-9][a-z0-9-]*$/;
 
 function safeIds(value: unknown, allowed?: readonly string[]): string[] {
@@ -47,27 +61,34 @@ export function toProgress(state: SimulationState): SimulationProgress {
 }
 
 export function loadProgress(editionId: EditionId): SimulationProgress | null {
-  if (typeof window === "undefined") return null;
+  const raw = safeGetItem("local", `${PROGRESS_PREFIX}${editionId}`);
+  if (!raw) return null;
   try {
-    const raw = window.localStorage.getItem(`${PROGRESS_PREFIX}${editionId}`);
-    return raw ? sanitizeProgress(JSON.parse(raw)) : null;
+    return sanitizeProgress(JSON.parse(raw));
   } catch {
     return null;
   }
 }
 
-export function saveProgress(state: SimulationState): void {
-  if (typeof window === "undefined") return;
-  window.localStorage.setItem(
+export function saveProgress(state: SimulationState): boolean {
+  return safeSetItem(
+    "local",
     `${PROGRESS_PREFIX}${state.editionId}`,
     JSON.stringify(toProgress(state)),
   );
 }
 
-export function clearCareerTryData(): void {
-  if (typeof window === "undefined") return;
-  for (const key of Object.keys(window.localStorage)) {
-    if (key.startsWith("careertry:")) window.localStorage.removeItem(key);
+export function clearEditionProgress(editionId: EditionId): boolean {
+  return safeRemoveItem("local", `${PROGRESS_PREFIX}${editionId}`);
+}
+
+export function clearCareerTryData(): boolean {
+  let persistent = true;
+  for (const key of safeKeys("local")) {
+    if (key.startsWith("careertry:")) {
+      persistent = safeRemoveItem("local", key) && persistent;
+    }
   }
-  window.sessionStorage.removeItem(ACCESS_KEY);
+  persistent = safeRemoveItem("session", ACCESS_KEY) && persistent;
+  return persistent;
 }
