@@ -46,7 +46,7 @@ describe("repository documentation policy", () => {
     expect(layout).toContain("index: false");
     expect(layout).toContain("follow: false");
     expect(deployment).toContain("Crawler policy");
-    expect(deployment).toContain("not access control");
+    expect(deployment).toContain("not a security boundary");
   });
 
   it("documents that the HTTP API is proposed rather than deployed", () => {
