@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { SimulationPlayer } from "@/components/sim/simulation-player";
 import { editions, getEdition } from "@/data/editions";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return editions.map((edition) => ({ editionId: edition.id }));
 }
