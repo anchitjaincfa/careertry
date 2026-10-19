@@ -29,7 +29,7 @@ export default async function JoinPage({
           </p>
           <JoinForm initialEdition={initialEdition} />
         </section>
-        <p className="mt-6 text-center text-xs leading-5 text-slate-500">
+        <p className="mt-6 text-center text-xs leading-5 text-slate-600">
           Illustrative demo — not practitioner-validated. Not clinical instruction, career advice, or a validated assessment.
         </p>
       </div>
