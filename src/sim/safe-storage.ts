@@ -90,5 +90,5 @@ export function isStoragePersistent(area: StorageArea): boolean {
 }
 
 export function storageFallbackMessage(): string {
-  return "Your browser blocked storage. Progress will stay in memory until this tab closes.";
+  return "Your browser blocked storage. Progress will stay in memory until this page is refreshed or the tab closes.";
 }
