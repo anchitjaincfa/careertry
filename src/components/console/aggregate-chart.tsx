@@ -1,0 +1,3 @@
+export function AggregateChart({ rows }:{ rows:readonly {label:string;value:string;width:number}[] }) {
+  return <figure className="aggregate-chart"><div aria-hidden="true">{rows.map((row)=><div className="bar-row" key={row.label}><span>{row.label}</span><div className="bar-track"><i style={{width:`${row.width}%`}} /></div><b>{row.value}</b></div>)}</div><figcaption><table><caption className="sr-only">Text equivalent for aggregate chart</caption><thead><tr><th>Measure</th><th>Released band</th></tr></thead><tbody>{rows.map((row)=><tr key={row.label}><th>{row.label}</th><td>{row.value}</td></tr>)}</tbody></table></figcaption></figure>;
+}
