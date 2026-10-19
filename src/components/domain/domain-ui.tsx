@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { SiteHeader } from "@/components/layout/site-header";
+import { SiteFooter } from "@/components/layout/site-footer";
 import Link from "next/link";
 import type { CareerRole } from "@/data/roles";
 import type { EditionRecord } from "@/data/roles";
@@ -6,14 +8,14 @@ import { jobFeatureLabels } from "@/data/roles";
 
 export function PageShell({ eyebrow, title, intro, children }: { eyebrow?: string; title: string; intro?: string; children: ReactNode }) {
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-5 py-12 sm:px-8 sm:py-16">
+    <div className="site-shell"><SiteHeader /><main id="main" className="mx-auto w-full max-w-6xl flex-1 px-5 py-12 sm:px-8 sm:py-16">
       <header className="max-w-3xl">
         {eyebrow ? <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-teal-700 dark:text-teal-300">{eyebrow}</p> : null}
         <h1 className="text-4xl font-bold tracking-tight text-zinc-950 dark:text-white sm:text-5xl">{title}</h1>
         {intro ? <p className="mt-5 text-lg leading-8 text-zinc-600 dark:text-zinc-300">{intro}</p> : null}
       </header>
       <div className="mt-10">{children}</div>
-    </main>
+    </main><SiteFooter /></div>
   );
 }
 
