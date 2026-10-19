@@ -1,11 +1,26 @@
 import { describe, expect, it } from "vitest";
 import { editionSchema } from "@/contracts/schema";
 import { editions } from "@/data/editions";
-import { createInitialState, getNode, step } from "./engine";
+import {
+  createInitialState,
+  editionHash,
+  getNode,
+  previewDebrief,
+  progressPercent,
+  restoreState,
+  step,
+} from "./engine";
 
 describe("simulation engine", () => {
-  it("validates every edition against the frozen schema", () => {
-    for (const edition of editions) expect(editionSchema.safeParse(edition).success).toBe(true);
+  it("validates illustrative, pending editions against the frozen schema", () => {
+    for (const edition of editions) {
+      expect(editionSchema.safeParse(edition).success).toBe(true);
+      expect(edition.validationStatus).toBe("illustrative");
+      expect(edition.clinicalSignoff).toBe("pending");
+      for (const node of edition.nodes) {
+        if (node.type === "scope") expect(node.clinicalSignoff).toBe("pending");
+      }
+    }
   });
 
   it("is deterministic and records qualitative IDs without scores", () => {
@@ -34,12 +49,51 @@ describe("simulation engine", () => {
     expect(step(edition, state, { type: "continue" })).toBe(state);
   });
 
-  it("makes every branch lead to a debrief", () => {
+  it("clamps restored full-demo progress to the gate without current access", () => {
+    const edition = editions[0];
+    const restored = restoreState(
+      edition,
+      {
+        editionId: edition.id,
+        editionHash: editionHash(edition),
+        currentNodeId: "cna-afternoon",
+        choiceIds: ["cna-family-boundary"],
+        flagIds: ["noticed-scope-boundary"],
+      },
+      { fullAccess: false },
+    );
+    expect(restored.currentNodeId).toBe(edition.previewEndNodeId);
+    expect(restored.status).toBe("preview-complete");
+    expect(restored.choiceIds).toEqual([]);
+    expect(restored.flagIds).toEqual([]);
+  });
+
+  it("derives progress from the current chapter and node, not visit history", () => {
+    const edition = editions[0];
+    const base = {
+      ...createInitialState(edition, { fullAccess: true }),
+      currentNodeId: "cna-ch3-break",
+    };
+    expect(progressPercent(edition, { ...base, visitedNodeIds: ["cna-ch3-break"] }))
+      .toBe(progressPercent(edition, { ...base, visitedNodeIds: edition.nodes.map((node) => node.id) }));
+  });
+
+  it("provides a useful short preview debrief", () => {
     for (const edition of editions) {
-      const visit = (nodeId: string, path: string[]): void => {
+      const debrief = previewDebrief(edition);
+      expect(debrief.whyStayReason.length).toBeGreaterThan(20);
+      expect(debrief.compressionDisclosure).toBe(edition.compressionDisclosure);
+    }
+  });
+
+  it("makes every branch pass a why-stay reason before its debrief", () => {
+    for (const edition of editions) {
+      const visit = (nodeId: string, path: string[], sawWhyStay: boolean): void => {
         expect(path).not.toContain(nodeId);
         const node = getNode(edition, nodeId);
+        const nextSawWhyStay = sawWhyStay || node.type === "why-stay";
         if (node.type === "debrief") {
+          expect(nextSawWhyStay).toBe(true);
           expect(node.compressionDisclosure.length).toBeGreaterThan(40);
           return;
         }
@@ -52,9 +106,9 @@ describe("simulation engine", () => {
                 ? [node.nextNodeId]
                 : [];
         expect(nextIds.length).toBeGreaterThan(0);
-        for (const next of nextIds) visit(next, [...path, nodeId]);
+        for (const next of nextIds) visit(next, [...path, nodeId], nextSawWhyStay);
       };
-      visit(edition.startNodeId, []);
+      visit(edition.startNodeId, [], false);
     }
   });
 });
