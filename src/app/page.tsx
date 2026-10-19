@@ -7,8 +7,8 @@ import { DEMO_CODES } from "@/contracts/codes";
 import { routes } from "@/contracts/routes";
 
 export const metadata: Metadata = {
-  title: "Explore allied-health career realities",
-  description: "Try short, illustrative previews of everyday allied-health work before choosing a training path.",
+  title: "Explore healthcare career realities",
+  description: "Try short, illustrative previews of illustrative everyday healthcare work before choosing a training path.",
 };
 
 const roles = [
@@ -39,7 +39,7 @@ export default function Home() {
           </p>
           <div className="hero__actions">
             <ButtonLink href={routes.pathways()}>Explore the pathways</ButtonLink>
-            <ButtonLink href={routes.play("cna-long-term-care-day")} variant="secondary">Preview a shift</ButtonLink>
+            <ButtonLink href={routes.edition("cna-long-term-care-day")} variant="secondary">Preview a shift</ButtonLink>
           </div>
           <div className="demo-code">
             <span className="demo-code__label">Demo access code</span>
