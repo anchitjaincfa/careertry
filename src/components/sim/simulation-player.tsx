@@ -61,7 +61,7 @@ export function SimulationPlayer({ edition }: { edition: Edition }) {
         ...next,
         currentNodeId: saved.currentNodeId,
         choiceIds: saved.choiceIds,
-        flagIds: saved.flagIds,
+        flagIds: saved.flagIds as DemoFlagId[],
         visitedNodeIds: [...new Set([edition.startNodeId, saved.currentNodeId])],
         status:
           currentNode.type === "debrief"
