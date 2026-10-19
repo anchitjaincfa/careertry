@@ -17,7 +17,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: pnpm
       - name: Scaffold pinned Next.js app
         run: |
           pnpm dlx create-next-app@16.4.2 scaffold --typescript --tailwind --eslint --app --src-dir --import-alias '@/*' --use-pnpm --yes
