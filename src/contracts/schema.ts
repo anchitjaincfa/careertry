@@ -47,13 +47,13 @@ export const editionSchema = z.object({
 });
 
 export const aggregateReportSchema = z.object({
-  id, sessionLabel: z.string(), synthetic: z.literal(true), nBand: z.enum(["<10", "10–19", "20–49", "50+"]),
-  cells: z.array(z.object({ label: z.string(), value: z.union([z.literal("<10"), z.enum(["few", "some", "most", "nearly all"])]) })),
+  id, sessionLabel: z.string(), synthetic: z.literal(true), nBand: z.enum(["10–19", "20–49", "50+"]),
+  cells: z.array(z.object({ label: z.string(), value: z.enum(["suppressed", "few", "some", "most", "nearly all"]) })),
 }).strict();
 
 export const demoSessionSchema = z.object({
   id, title: z.string(), editionIds: z.array(z.enum(EDITION_IDS)), mode: z.enum(DELIVERY_MODES), status: z.enum(["draft", "replay", "closed"]),
-});
+}).strict();
 
 export type Role = z.infer<typeof roleSchema>;
 export type Edition = z.infer<typeof editionSchema>;
