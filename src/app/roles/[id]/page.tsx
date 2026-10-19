@@ -3,6 +3,9 @@ import { notFound } from "next/navigation";
 import { PageShell, Disclosure, EditionCard, FeatureList, LinkButton } from "@/components/domain/domain-ui";
 import { editionsForRole, getRole, roles } from "@/data/roles";
 import { ROLE_IDS } from "@/contracts/ids";
+import { routes } from "@/contracts/routes";
+
+export const dynamicParams = false;
 
 export function generateStaticParams() { return ROLE_IDS.map((id) => ({ id })); }
 
@@ -51,7 +54,7 @@ export default async function RolePage({ params }: { params: Promise<{ id: strin
       <div className="mt-14 grid gap-10 md:grid-cols-2">
         <BulletSection title="How to evaluate training" items={role.trainingDetails} />
         <BulletSection title="Why some people stay" items={role.whyPeopleStay} />
-        <BulletSection title="Signals this may fit" items={role.goodFitSignals} />
+        <BulletSection title="Questions to ask yourself" items={role.goodFitSignals} />
         <BulletSection title="Watch-outs to explore" items={role.watchOutFor} />
       </div>
 
@@ -62,7 +65,7 @@ export default async function RolePage({ params }: { params: Promise<{ id: strin
 
       <section className="mt-14 border-t border-zinc-200 pt-10 dark:border-zinc-800" aria-labelledby="adjacent">
         <h2 id="adjacent" className="text-2xl font-bold">Compare adjacent roles</h2>
-        <div className="mt-5 flex flex-wrap gap-3">{role.adjacentRoleIds.map((id) => { const adjacent = roles.find((item) => item.id === id); return adjacent ? <LinkButton key={id} href={`/roles/${id}`} secondary>{adjacent.shortTitle}</LinkButton> : null; })}<LinkButton href="/compare">Compare all roles</LinkButton></div>
+        <div className="mt-5 flex flex-wrap gap-3">{role.adjacentRoleIds.map((id) => { const adjacent = roles.find((item) => item.id === id); return adjacent ? <LinkButton key={id} href={routes.role(id)} secondary>{adjacent.shortTitle}</LinkButton> : null; })}<LinkButton href={routes.compare()}>Compare all roles</LinkButton></div>
       </section>
     </PageShell>
   );
