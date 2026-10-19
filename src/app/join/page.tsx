@@ -22,7 +22,7 @@ export default async function JoinPage({
       <div className="mx-auto max-w-xl">
         <Link href="/" className="text-xs font-black uppercase tracking-[0.18em] text-teal-800">← CareerTry</Link>
         <section className="mt-6 rounded-[2rem] border border-slate-200 bg-white p-7 shadow-xl shadow-slate-900/5 sm:p-10">
-          <p className="text-xs font-black uppercase tracking-[0.16em] text-teal-700">Private prototype access</p>
+          <p className="text-xs font-black uppercase tracking-[0.16em] text-teal-700">Static demo access</p>
           <h1 className="mt-3 text-4xl font-black tracking-tight text-slate-950">Continue past the preview</h1>
           <p className="mt-4 leading-7 text-slate-600">
             No account is created. Access lasts for this browser session, while identifier-only progress stays locally on this device until you clear it.
