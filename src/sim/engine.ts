@@ -1,5 +1,7 @@
+import { DEMO_FLAG_IDS } from "@/contracts/ids";
 import type { DeliveryMode, DemoFlagId } from "@/contracts/ids";
 import type { Edition, SimNode } from "@/contracts/schema";
+import type { SimulationProgress } from "@/contracts/sim-api";
 
 export type SimulationStatus = "playing" | "preview-complete" | "complete";
 
@@ -56,6 +58,48 @@ function unique<T>(values: T[]): T[] {
   return [...new Set(values)];
 }
 
+/**
+ * Purely restores identifier-only progress. Without current session access, a
+ * saved node at or beyond the preview boundary is clamped to the preview gate.
+ */
+export function restoreState(
+  edition: Edition,
+  progress: SimulationProgress | null,
+  options: { fullAccess: boolean; mode?: DeliveryMode },
+): SimulationState {
+  const initial = createInitialState(edition, options);
+  if (
+    !progress ||
+    progress.editionId !== edition.id ||
+    progress.editionHash !== editionHash(edition)
+  ) return initial;
+
+  const currentIndex = edition.nodes.findIndex((node) => node.id === progress.currentNodeId);
+  const previewIndex = edition.nodes.findIndex((node) => node.id === edition.previewEndNodeId);
+  if (currentIndex < 0 || previewIndex < 0) return initial;
+
+  if (!options.fullAccess && currentIndex >= previewIndex) {
+    return {
+      ...initial,
+      currentNodeId: edition.previewEndNodeId,
+      visitedNodeIds: [edition.startNodeId, edition.previewEndNodeId],
+      status: "preview-complete",
+    };
+  }
+
+  const currentNode = edition.nodes[currentIndex];
+  return {
+    ...initial,
+    currentNodeId: currentNode.id,
+    choiceIds: [...progress.choiceIds],
+    flagIds: progress.flagIds.filter(
+      (flag): flag is DemoFlagId => DEMO_FLAG_IDS.includes(flag as DemoFlagId),
+    ),
+    visitedNodeIds: unique([edition.startNodeId, currentNode.id]),
+    status: currentNode.type === "debrief" ? "complete" : "playing",
+  };
+}
+
 function advance(state: SimulationState, edition: Edition, nextNodeId: string): SimulationState {
   const next = getNode(edition, nextNodeId);
   const previewReached = next.id === edition.previewEndNodeId && !state.fullAccess;
@@ -80,7 +124,6 @@ export function step(
   if (state.status === "preview-complete" && !state.fullAccess) return state;
 
   const node = getNode(edition, state.currentNodeId);
-
   if (node.type === "debrief") return { ...state, status: "complete" };
 
   if (node.type === "dilemma" || node.type === "scope") {
@@ -143,6 +186,28 @@ export function changeMode(state: SimulationState, mode: DeliveryMode): Simulati
 }
 
 export function progressPercent(edition: Edition, state: SimulationState): number {
-  const uniqueVisited = new Set(state.visitedNodeIds).size;
-  return Math.max(1, Math.min(100, Math.round((uniqueVisited / edition.nodes.length) * 100)));
+  if (state.status === "complete") return 100;
+  const node = getNode(edition, state.currentNodeId);
+  const maxChapter = Math.max(...edition.nodes.map((item) => item.chapter));
+  const chapterNodes = edition.nodes.filter((item) => item.chapter === node.chapter);
+  const position = Math.max(0, chapterNodes.findIndex((item) => item.id === node.id));
+  const chapterFraction = (position + 1) / chapterNodes.length;
+  return Math.max(
+    1,
+    Math.min(99, Math.round(((node.chapter - 1 + chapterFraction) / maxChapter) * 100)),
+  );
+}
+
+export function previewDebrief(edition: Edition): {
+  compressionDisclosure: string;
+  whyStayReason: string;
+} {
+  const whyStay = edition.nodes.find((node) => node.type === "why-stay");
+  return {
+    compressionDisclosure: edition.compressionDisclosure,
+    whyStayReason:
+      whyStay?.type === "why-stay"
+        ? whyStay.reason
+        : "People may stay for meaningful work, team connection, and becoming more capable over time.",
+  };
 }
