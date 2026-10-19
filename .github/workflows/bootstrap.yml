@@ -1,0 +1,36 @@
+name: Bootstrap application
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.17.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Scaffold pinned Next.js app
+        run: |
+          pnpm dlx create-next-app@16.4.2 scaffold --typescript --tailwind --eslint --app --src-dir --import-alias '@/*' --use-pnpm --yes
+          cp -a scaffold/. .
+          rm -rf scaffold
+          pnpm add zod@4.6.7 clsx@2.1.1 lucide-react@0.552.0
+          pnpm add -D vitest@5.0.5 @vitest/coverage-v8@5.0.5 @playwright/test@1.64.1 @axe-core/playwright@4.10.2 prettier@3.6.2
+          node -e "const fs=require('fs');const p=require('./package.json');p.scripts={...p.scripts,typecheck:'tsc --noEmit',test:'vitest run',coverage:'vitest run --coverage',check:'pnpm lint && pnpm typecheck && pnpm test && pnpm build'};fs.writeFileSync('package.json',JSON.stringify(p,null,2)+'\\n')"
+          pnpm install --lockfile-only
+      - name: Commit scaffold
+        run: |
+          git config user.name 'careertry-bootstrap[bot]'
+          git config user.email 'careertry-bootstrap[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'chore: bootstrap CareerTry web app'
+          git push
