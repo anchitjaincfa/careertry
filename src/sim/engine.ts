@@ -201,10 +201,12 @@ export function progressPercent(edition: Edition, state: SimulationState): numbe
 export function previewDebrief(edition: Edition): {
   compressionDisclosure: string;
   whyStayReason: string;
+  verdict: "No points. No verdict.";
 } {
   const whyStay = edition.nodes.find((node) => node.type === "why-stay");
   return {
     compressionDisclosure: edition.compressionDisclosure,
+    verdict: "No points. No verdict.",
     whyStayReason:
       whyStay?.type === "why-stay"
         ? whyStay.reason
