@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CareerTry
 
-## Getting Started
+CareerTry is an **illustrative prototype** for exploring the everyday reality of allied-health work before enrollment. It combines role overviews with short, decision-based shift previews designed to prompt better questions—not to score learners or predict career fit.
 
-First, run the development server:
+> Current status: prototype content is synthetic or illustrative, practitioner review is not recorded, and clinical sign-off is pending. CareerTry is not clinical instruction, a competency assessment, licensure guidance, individualized career advice, or a validated decision instrument.
+
+## What works today
+
+- Six allied-health role pathways: CNA, medical assistant, phlebotomist, pharmacy technician, LPN, and RN.
+- Versioned, schema-checked scenario editions with narrative, expectation, dilemma, scope, warning, reflection, and debrief nodes.
+- A deterministic simulation engine with preview and full-demo states.
+- Browser-local progress and demo access; no application backend or account system.
+- Educator, editorial, administration, comparison, trust, methodology, pricing, glossary, and contribution prototype surfaces.
+- Synthetic educator sessions and aggregate reports, visibly labeled as fictional.
+- Content warnings, skip paths, evidence labels, and lifecycle metadata.
+- Automated lint, type checking, unit tests, schema/graph checks, and production build in GitHub Actions.
+
+Use demo code `DEMO-HEALTH` for the illustrative guided flow.
+
+## Product boundaries
+
+All current role facts, sessions, reports, and scenarios are demo material unless a screen explicitly identifies a dated source. Choices are not grades, diagnoses, recommendations, or evidence of competence. Requirements and scope of practice vary by jurisdiction, setting, employer, supervision, and training. See [demo limitations](docs/DEMO_LIMITATIONS.md) before evaluating the prototype.
+
+Current state is stored in the browser:
+
+- `localStorage`: sanitized progress under `careertry:progress:<edition-id>`.
+- `sessionStorage`: demo access under `careertry:demo-access`.
+- Reflection text is intentionally not included in saved progress.
+- No server-side learner record, telemetry pipeline, account, payment flow, or production API is implemented.
+
+The repository is private. That does not make a deployed preview private: configure Vercel access controls if a deployment should be restricted.
+
+## Stack
+
+- Next.js 16 App Router, React 19, TypeScript
+- Tailwind CSS 4
+- Zod contracts
+- Vitest
+- pnpm 10 on Node.js 22
+- Vercel-compatible deployment
+
+## Local development
+
+Local development is optional; the repository can be built and deployed through GitHub and Vercel.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+corepack enable
+pnpm install --frozen-lockfile
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Validation:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
+# or
+pnpm check
+```
 
-## Learn More
+## Documentation
 
-To learn more about Next.js, take a look at the following resources:
+| Document | Purpose |
+| --- | --- |
+| [Product plan](docs/PRODUCT_PLAN.md) | S0–S6 delivery stages and feature inventory |
+| [Architecture](docs/ARCHITECTURE.md) | Current system, target boundaries, and data flows |
+| [Threat model](docs/THREAT_MODEL.md) | Assets, threats, mitigations, and open risks |
+| [Data map](docs/DATA_MAP.md) | Current and proposed data handling |
+| [Content standard](docs/CONTENT_STANDARD.md) | Editorial, evidence, safety, and review rules |
+| [Demo limitations](docs/DEMO_LIMITATIONS.md) | What the prototype can and cannot demonstrate |
+| [API specification](docs/API_SPEC.md) | Implemented in-process contracts and proposed HTTP API |
+| [Deployment](docs/DEPLOYMENT.md) | GitHub/Vercel deployment and release checks |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## CI and release posture
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Every push to `main` and every pull request runs frozen dependency installation, lint, type checking, Vitest, and the production build. Passing CI means those automated checks succeeded for that commit; it does **not** establish clinical validity, regulatory compliance, security certification, or accessibility conformance.
 
-## Deploy on Vercel
+The repository contains `public/robots.txt` with `Allow: /` so crawlers may fetch routes. The application currently sends `X-Robots-Tag: noindex, nofollow` and equivalent metadata, so search indexing remains intentionally disabled. See [deployment](docs/DEPLOYMENT.md#crawler-policy).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## License
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See [LICENSE](LICENSE).
